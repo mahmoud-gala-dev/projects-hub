@@ -191,7 +191,7 @@ function project(id) {
 
       <div class="panel">
         <h2>المعلّق</h2>
-        ${(p.pending && p.pending.length) ? p.pending.map(x => `<div class="issue" style="background:transparent">
+        ${(p.pending && p.pending.length) ? p.pending.map(x => `<div class="issue pend" style="background:transparent">
           <b>${esc(x.title)}</b>
           <div class="b" style="margin:6px 0 0">
             <div><span class="muted">ليه مفتوح:</span> ${esc(x.why)}</div>
