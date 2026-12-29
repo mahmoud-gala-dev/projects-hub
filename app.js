@@ -45,7 +45,10 @@ async function loadIssues() {
       { headers: { 'Accept': 'application/vnd.github+json' } });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const all = await res.json();
-    state.issues = all.filter(i => !i.pull_request);
+    state.issues = all.filter(i => !i.pull_request).map(i => {
+      i.labels = (i.labels || []).map(l => typeof l === 'string' ? l : (l && l.name) || '');
+      return i;
+    });
   } catch (e) {
     state.issuesError = e.message;
   }
